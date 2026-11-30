@@ -1,0 +1,147 @@
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        outline: none;
+    }
+
+    *::-webkit-scrollbar { display: none; }
+    html,
+    body {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        overflow: hidden;
+    }
+    body {
+        font-family: system-ui, sans-serif;
+        font-size: 11px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        height: 100vh;
+        padding: 0 14px;
+        color: rgba(255, 255, 255, 0.9);
+        background: rgba(30, 35, 55, 0.18);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 18px rgba(0, 0, 0, 0.16);
+        -webkit-app-region: drag;
+        user-select: none;
+    }
+    img {
+        cursor: pointer;
+         scroll-snap-align: start;
+    }
+    img, #card-wrap {
+        -webkit-app-region: no-drag;
+        -webkit-user-drag: none;
+        user-select: none;
+    }
+
+    .addEntry {
+        opacity: 0;
+        scale: 0;
+    }
+    .card-wrap {
+    overflow-y: auto;
+    scroll-snap-type: y mandatory;
+    }
+
+.loading-indicator {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    border-radius: 50%;
+    z-index: 50;
+    pointer-events: none;
+
+    background:
+        conic-gradient(
+            from 0deg,
+            rgba(255,255,255,.05),
+            rgba(255, 255, 255, 0.274),
+            rgba(255,255,255,.12),
+            rgba(255,255,255,.65),
+            rgba(255,255,255,.05)
+        );
+
+    backdrop-filter: blur(8px) saturate(180%);
+    -webkit-backdrop-filter: blur(8px) saturate(180%);
+
+    border: 1px solid rgba(255,255,255,.55);
+
+    box-shadow:
+        0 2px 12px rgba(0,0,0,.18),
+        inset 0 1px 3px rgba(255,255,255,.8),
+        inset 0 -2px 4px rgba(0,0,0,.12);
+
+    animation: imageSpin 1.2s linear infinite;
+    }
+    .loading-indicator {
+        backdrop-filter: url(#lightDistort);
+        -webkit-backdrop-filter: url(#lightDistort);
+    }
+
+    .loading-indicator::after {
+        content: '';
+        position: absolute;
+        inset: 5px;
+        border-radius: 50%;
+
+        background: radial-gradient(
+            circle at 60% 45%,
+            rgba(255, 255, 255, 0.24),
+            rgba(255, 255, 255, 0.006) 15%,
+            transparent 95%
+        );
+
+        filter: blur(2px);
+    }
+
+@keyframes imageSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+
+.colour-multi2 {
+  background-image: linear-gradient(to right, rgb(248, 171, 94) 0px, rgb(243, 105, 97) 20%, rgb(161, 118, 200) 40%,
+      rgb(117, 155, 235) 60%, rgb(101, 190, 179) 80%, rgb(112, 219, 150) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  -webkit-text-fill-color: rgba(0, 0, 0, 0);
+  pointer-events: none;
+}
+
+.colour-multi {
+    background-image: linear-gradient(to right, rgb(94, 117, 248) 0px, rgb(243, 105, 97) 20%, rgb(161, 118, 200) 40%,
+        rgb(117, 155, 235) 60%, rgb(101, 190, 179) 80%, rgb(112, 219, 150) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-size: 200% auto;
+    animation: gradient-animation 10s linear infinite;
+    will-change: background-position;
+}
+
+@keyframes gradient-animation {
+  0% {
+    background-position: 0% 0%;
+  }
+
+  50% {
+    background-position: 100% 0%;
+  }
+
+  100% {
+    background-position: 0% 0%;
+  }
+}
