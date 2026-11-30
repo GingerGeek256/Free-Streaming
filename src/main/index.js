@@ -136,8 +136,6 @@ const main = {
         webContents: this.win.webContents,
         withAllowIncludesArray: ['streamzippy', 'cloudflare', 'amazon', 'prime'],
         withBlockIncludesArray: ["devtools", "devtool", "dev-tools"],
-        withBeforeRequest: false,
-        withWindowOpenHandler: false,
         withConsole: false
       })
     Adblock.urlReady(this.win.webContents, 
@@ -179,7 +177,6 @@ const main = {
       if (kPause)
       this.kPlay = !kPause
       if (playable) {
-        console.log(playable, kPlay)
         localWatchedList.addToWatched(this.win.webContents.getURL(), urls, this.media.origin_url,  this.media.duration)
       }
         

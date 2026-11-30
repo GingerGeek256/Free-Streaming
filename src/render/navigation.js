@@ -294,7 +294,6 @@ const navNote = {
                 images.addEntry(payload)
             }
         }
-        console.log(images.watchListDataMap)
     },
 
     keyBinding(target, data) {

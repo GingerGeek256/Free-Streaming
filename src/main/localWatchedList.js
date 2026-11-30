@@ -33,7 +33,6 @@ const localWatchedList = {
             { 
                 ['test']: () => {
                 if (urls.some(url => /(?<!\.)\bmovie\b/i.test(url.href) && !/(?<!\.)\btv\b/i.test(url.href))) {
-                    console.log(urls)
                     return 'movie'
                 }
                     else
@@ -182,12 +181,10 @@ const localWatchedList = {
         if (id === undefined) return;
         let matches = new Set();
         let isMovie = (await this.isMovie(urls, origin, duration, id)) === 'movie'
-        console.log(isMovie, id)
         if (!isMovie) {
             for (const u of all) {
                 if (!u.href) return;
                 const idx = this.seasonEpisodeMatch(u.href);
-                console.log(idx)
                 if (!idx) continue
                 if (idx?.length >= 2) {
                     const str = `${idx[0]}-${idx[1]}`;
@@ -195,35 +192,34 @@ const localWatchedList = {
                 }
             }
         }
-        if (!isMovie && (matches.size > 1 || !matches.size)) return; console.log('returns', matches)
+        if (!isMovie && (matches.size > 1 || !matches.size)) return;
         const match = [...matches][0];
         if (!isMovie) {
             s = Number(match.split('-')[0])
             e = Number(match.split('-')[1])
         }
-        if(!isMovie && (s === 0 || e === 0)) return console.log('special')
+        if(!isMovie && (s === 0 || e === 0)) return
         if (
             json.watchedTrackerSet.has(
                 isMovie ? `movie-${id}` : `tv-${id}-${s}-${e}`
             )
-        ) return console.log('returned')
+        ) return
         json.watchedTrackerSet.add(isMovie ? `movie-${id}` : `tv-${id}-${s}-${e}`)
         if (!isMovie) {
             if (this.generalDomain.includes('zxcstream')) url = `${url}/${s}/${e}`
         }
         let intermediaryId = id
-        console.log('intermediaryId', intermediaryId)
-        if (!isMovie && id.startsWith('tt')) {
+
+        if (id.startsWith('tt')) {
             try {
                 const res = await fetch(this.tmdbFIND(id) + this.API_KEY_1)
                 const data = await res.json()
-                intermediaryId = data.tv_results.map(obj => obj.id)[0]
-            }
-            catch(e) {
-                json.errorLog.set({time: Date.now(), error: e })
+                const resolved = isMovie ? data.movie_results?.[0]?.id : data.tv_results?.[0]?.id
+                if (resolved) id = String(resolved)
+            } catch(e) {
+                json.errorLog.set({ time: Date.now(), error: e })
             }
         }
-        console.log('fetch')
         fetch(this.tmdbMETA(isMovie ? 'movie' : 'tv', intermediaryId) + this.API_KEY_1)
         .then((res)=> res.json())
         .then(async (data) => {
@@ -253,7 +249,6 @@ const localWatchedList = {
                 fallback: !data?.poster_path && !data?.backdrop_path,           
                 title: isMovie ? data?.title : data?.name,
             }
-            console.log(obj)
             json.watchedTracker.set(isMovie ? `movie-${id}` : `tv-${id}-${s}-${e}`, obj)
             history.updatePanelWatchList(obj, 'set')
             await json.updateWatchList(obj)

@@ -9,7 +9,7 @@ It is a small, practical weekend project rather than a fully developed commercia
 ## Features
 
 - Built-in ad blocking powered by an [experimental fork](https://github.com/gingergeek256/Adblock-Electron) of [Adblock-Electron](https://github.com/gingergeek8192/Adblock-Electron).
-- Access to 16 external streaming websites.
+- Access to 14 external streaming websites.
 - Expanding navigation / watchlist panel — press **Shift+M** to show or hide.
 - Stores watchlist and application metadata locally.
 

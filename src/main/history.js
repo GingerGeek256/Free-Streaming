@@ -386,7 +386,7 @@ const history = {
         .then(()=> {
             history.isNavStep = false
             history.currentNavStep = 1
-        }).catch(()=> console.log('err'))
+        }).catch(()=>{})
     },
 
     noSSE: (type, target, data )=> BrowserWindow.noSSE('_panel', { type, target, data }),

@@ -72,7 +72,7 @@ clearCaches() {
         })
     ))
     .then(()=> main.createAdblock())
-    .catch(console.error)
+    .catch(()=>{})
 },
 
     clearCookies() {
