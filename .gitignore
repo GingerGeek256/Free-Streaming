@@ -145,3 +145,4 @@ vite.config.ts.timestamp-*
 
 # Electron-Forge
 out/
+.DS_Store
