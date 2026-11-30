@@ -19,7 +19,7 @@ A prebuilt macOS application is available from the [GitHub Releases](../../relea
 
 ## Known Issues
 
-- On first run only, the native glass watch list/navigation window is slow to animate. Subsequent animations are fluid.
+- On first run only, watch-list / navigation (the native glass window) is slow to animate. Subsequent animations are fine.
 - I have not notarized (signed) this application. If you use the release you need to remove the macOS quarantine flag:
 
   ```bash
