@@ -184,7 +184,7 @@ const navNote = {
             icon: `🌍`
         },
         setupRequired: {
-            text: 'Running first time setup - saving files ',
+            text: 'First run setup - saving adblock files ',
             icon: `💾`
         },
         gettingReady: {

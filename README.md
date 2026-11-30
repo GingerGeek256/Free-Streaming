@@ -1,6 +1,6 @@
 # Suzie
 
-A personal Electron-based streaming browser, originally built for my wife.
+A personal Electron-based streaming browser, originally built for my wife "Suzie" ❤️.
 
 Suzie brings together 16 streaming websites in one application, with a built-in watchlist for keeping track of favourite sites and content.
 
@@ -16,6 +16,17 @@ It is a small, practical weekend project rather than a fully developed commercia
 ## macOS Release
 
 A prebuilt macOS application is available from the [GitHub Releases](../../releases) page.
+
+## Known Issues
+
+- On first run only, the native glass watch list/navigation window is slow to animate. Subsequent animations are fluid.
+- I have not notarized (signed) this application. If you use the release you need to remove the macOS quarantine flag:
+
+  ```bash
+  
+  xattr -dr com.apple.quarantine /path/to/Suzie.app
+
+  ```
 
 ## Getting Started
 
