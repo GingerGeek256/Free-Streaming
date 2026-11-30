@@ -24,7 +24,7 @@ A prebuilt macOS application is available from the [GitHub Releases](../../relea
 
   ```bash
   
-  xattr -dr com.apple.quarantine /path/to/Suzie.app
+  xattr -dr com.apple.quarantine /Applications/Suzie.app
 
   ```
 
